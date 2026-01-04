@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张三 - 前端开发工程师简历</title>
+    <style>
+        /* --- 全局变量与重置 --- */
+        :root {
+            --primary-color: #2563eb; /*以此为主色调，可修改*/
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --section-spacing: 2rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-color);
+            padding: 2rem 1rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* --- 布局容器 --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* --- 头部信息 --- */
+        header {
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .role {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        /* --- 通用部分样式 --- */
+        section {
+            margin-bottom: var(--section-spacing);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- 技能列表 (Grid布局) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* --- 工作经历 & 项目 --- */
+        .experience-item, .project-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .item-subtitle {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: normal;
+        }
+
+        .item-date {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .item-desc {
+            list-style-position: inside;
+            color: #4b5563;
+        }
+
+        .item-desc li {
+            margin-bottom: 0.25rem;
+        }
+        
+        /* --- 底部 --- */
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 3rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        /* --- 响应式适配 --- */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 { font-size: 2rem; }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+        }
+
+        /* --- 打印样式优化 (Ctrl+P 时生效) --- */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                padding: 0;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+            /* 打印时隐藏不必要的元素，如底部的"生成于..." */
+            footer { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>张三</h1>
+            <div class="role">高级前端开发工程师</div>
+            <div class="contact-info">
+                <span>📧 zhangsan@email.com</span>
+                <span>📱 138-0000-0000</span>
+                <span>📍 北京市朝阳区</span>
+                <span>🔗 <a href="https://github.com/yourname" target="_blank">github.com/zhangsan</a></span>
+                <span>🌐 <a href="https://yourblog.com" target="_blank">zhangsan.dev</a></span>
+            </div>
+        </header>
+
+        <section>
+            <h2>个人简介</h2>
+            <p>
+                拥有5年前端开发经验，热衷于构建高性能、响应式的Web应用。精通React生态系统，对Vue3也有深入实践。擅长前端工程化建设、性能优化及组件库开发。具备良好的代码规范意识和团队协作能力，致力于通过技术手段提升用户体验与业务价值。
+            </p>
+        </section>
+
+        <section>
+            <h2>技术栈</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>核心语言</h3>
+                    <div class="tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3 / SCSS</span>
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>框架与库</h3>
+                    <div class="tags">
+                        <span class="tag">React / Next.js</span>
+                        <span class="tag">Vue3 / Pinia</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Redux Toolkit</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>工程化与工具</h3>
+                    <div class="tags">
+                        <span class="tag">Webpack / Vite</span>
+                        <span class="tag">Git / CI/CD</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Jest / E2E</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>工作经历</h2>
+            
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">某某互联网科技有限公司</span>
+                        <span class="item-subtitle"> | 高级前端工程师</span>
+                    </div>
+                    <span class="item-date">2023.06 - 至今</span>
+                </div>
+                <ul class="item-desc">
+                    <li>主导公司核心 SaaS 管理后台的重构，使用 <strong>React + TypeScript + Vite</strong>，将首屏加载速度提升 40%。</li>
+                    <li>设计并落地内部 UI 组件库，规范了 20+ 个项目的视觉风格，提升团队开发效率约 30%。</li>
+                    <li>负责前端性能监控体系建设，接入 Sentry 和自定义埋点，解决了长期存在的内存泄漏问题。</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">某某创新网络工作室</span>
+                        <span class="item-subtitle"> | 前端开发工程师</span>
+                    </div>
+                    <span class="item-date">2020.07 - 2023.05</span>
+                </div>
+                <ul class="item-desc">
+                    <li>负责电商 C 端 H5 及小程序的开发与维护，日均 PV 达到 50万+。</li>
+                    <li>实现了复杂的 SKU 选择算法，优化了商品详情页的交互体验。</li>
+                    <li>配合后端进行接口联调，参与 Node.js 中间层（BFF）的搭建。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>精选项目</h2>
+            
+            <div class="project-item">
+                <div class="item-header">
+                    <span class="item-title">企业级低代码可视化大屏平台</span>
+                    <span class="item-date">2024</span>
+                </div>
+                <p><strong>技术栈：</strong>Vue3, TypeScript, ECharts, Sortable.js</p>
+                <ul class="item-desc" style="margin-top: 0.5rem;">
+                    <li><strong>项目描述：</strong> 允许运营人员通过拖拽组件快速生成数据可视化大屏。</li>
+                    <li><strong>核心贡献：</strong> 独立开发“拖拽布局引擎”，解决了组件嵌套与吸附对齐的数学逻辑难题；实现了组件配置的实时预览功能。</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <span class="item-title">Next.js 个人技术博客</span>
+                    <span class="item-date">2023</span>
+                </div>
+                <p><strong>技术栈：</strong>Next.js (App Router), Tailwind CSS, MDX</p>
+                <ul class="item-desc" style="margin-top: 0.5rem;">
+                    <li><strong>项目描述：</strong> 高性能的静态博客系统，SEO 评分 100。</li>
+                    <li><strong>核心贡献：</strong> 实现了暗黑模式切换、服务端渲染优化以及基于 MDX 的自定义组件渲染。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>教育背景</h2>
+            <div class="experience-item">
+                <div class="item-header">
+                    <span class="item-title">XX 大学</span>
+                    <span class="item-date">2016 - 2020</span>
+                </div>
+                <div>软件工程 | 本科</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>本页面由 HTML & CSS 手写构建，支持响应式与打印导出。</p>
+        </footer>
+    </div>
+
+</body>
+</html>
